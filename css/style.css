@@ -2488,3 +2488,276 @@ body.programa-open { overflow: hidden; }
   .programa-bubble.is-revealed,
   .programa-bubble.is-revealed::before { animation: none; }
 }
+
+/* ============================================================
+   SPLASH DE CIERRE — 9° Encuentro Estudiantil de Ingeniería Química
+   ============================================================ */
+body.post-event-lock { overflow: hidden; }
+
+.post-event-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #eef4fb;
+  background:
+    radial-gradient(90% 70% at 12% 0%, rgba(0, 77, 153, 0.85) 0%, rgba(0, 42, 85, 0) 62%),
+    radial-gradient(70% 65% at 100% 100%, rgba(213, 159, 15, 0.26) 0%, rgba(213, 159, 15, 0) 60%),
+    linear-gradient(155deg, #002a55 0%, #001a35 55%, #000c19 100%);
+  isolation: isolate;
+  animation: pesFade 0.5s ease both;
+}
+
+.post-event-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 40%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(120% 100% at 50% 40%, #000 20%, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pes-watermark {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.32em;
+  font-family: var(--font-heading);
+  font-size: clamp(14rem, 40vw, 34rem);
+  font-weight: 800;
+  line-height: 0.72;
+  color: rgba(213, 159, 15, 0.05);
+  -webkit-text-stroke: 1px rgba(213, 159, 15, 0.12);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+.pes-card {
+  position: relative;
+  width: min(760px, 100%);
+  margin: auto;
+  padding: clamp(30px, 5.2vw, 60px) clamp(22px, 5vw, 64px);
+  border: 1px solid rgba(213, 159, 15, 0.28);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(5, 27, 52, 0.86) 0%, rgba(3, 17, 34, 0.94) 100%);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-align: center;
+  animation: pesRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pes-card:focus { outline: none; }
+.pes-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.pes-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: clamp(22px, 3.4vw, 30px);
+}
+
+.pes-seal {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(213, 159, 15, 0.55);
+  border-radius: 50%;
+  color: var(--accent-light);
+  background: rgba(213, 159, 15, 0.06);
+}
+.pes-seal svg { width: 28px; height: 28px; display: block; }
+
+.pes-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pes-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(213, 159, 15, 0.18);
+}
+
+.pes-eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent-light);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.pes-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 6.2vw, 3.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.pes-title-dot { color: var(--accent); }
+
+.pes-lead {
+  max-width: 54ch;
+  margin: 20px auto 0;
+  color: rgba(238, 244, 251, 0.76);
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  line-height: 1.7;
+}
+.pes-lead strong { color: #fff; font-weight: 600; }
+
+.pes-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 340px;
+  margin: clamp(26px, 4vw, 38px) auto;
+}
+.pes-rule::before,
+.pes-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(213, 159, 15, 0.45));
+}
+.pes-rule::after { background: linear-gradient(90deg, rgba(213, 159, 15, 0.45), transparent); }
+.pes-rule span {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.pes-next-kicker {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pes-next-title {
+  max-width: 34ch;
+  margin: 0 auto;
+  font-family: var(--font-heading);
+  font-size: clamp(1.12rem, 2.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #fff;
+}
+.pes-next-title strong { color: var(--accent-light); font-weight: 700; }
+
+.pes-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent));
+  color: #06203d;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 14px 34px rgba(213, 159, 15, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.pes-cta:hover {
+  color: #06203d;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(213, 159, 15, 0.38);
+}
+.pes-cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.pes-cta svg { flex-shrink: 0; transition: transform 0.2s ease; }
+.pes-cta:hover svg { transform: translateX(3px); }
+
+.pes-url {
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+  word-break: break-word;
+}
+.pes-url code {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.pes-footnote {
+  margin: clamp(26px, 4vw, 34px) 0 0;
+  color: rgba(255, 255, 255, 0.36);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes pesFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pesRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 575.98px) {
+  .post-event-splash { padding: 10px; }
+  .pes-card {
+    padding: 30px 20px 26px;
+    border-radius: 3px;
+  }
+  .pes-top { flex-direction: column; gap: 14px; margin-bottom: 22px; }
+  .pes-title { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+  .pes-cta {
+    display: flex;
+    width: 100%;
+    padding: 15px 18px;
+  }
+  .pes-url code { display: inline-block; margin-top: 4px; }
+  .pes-watermark { font-size: 56vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-event-splash,
+  .pes-card { animation: none; }
+  .pes-cta,
+  .pes-cta svg { transition: none; }
+}

@@ -18,6 +18,8 @@ function autoRoute() {
     const path = window.location.pathname;
     if (path.includes('student-dashboard') || path.includes('evaluator-dashboard') ||
         path.includes('admin-dashboard') || path.includes('submit-work')) return;
+    // La splash de cierre debe verse incluso si hay una sesión activa.
+    if (document.getElementById('postEventSplash')) return;
     const s = getSession();
     if (s && s.id && s.user_type) redirectToDashboard(s);
 }
